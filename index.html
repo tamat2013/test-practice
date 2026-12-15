@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <title>מתרגלים אנגלית</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f5f1;
+      --card: #fff;
+      --text: #1d1d1b;
+      --muted: #6b6a65;
+      --line: #e2e0d9;
+      --accent: #2a6df4;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171716;
+        --card: #232321;
+        --text: #f0efe9;
+        --muted: #a09f98;
+        --line: #37362f;
+        --accent: #6b9bff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 system-ui, "Segoe UI", Arial, sans-serif;
+    }
+    main { width: min(760px, 100%); margin: 0 auto; padding: 48px 20px; }
+    header { margin-bottom: 28px; }
+    h1 { margin: 0; font-size: clamp(28px, 6vw, 40px); }
+    header p { margin: 8px 0 0; color: var(--muted); font-size: 18px; }
+    .quizzes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .quiz {
+      display: flex;
+      min-height: 220px;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+      color: inherit;
+      text-align: right;
+      text-decoration: none;
+      transition: border-color .15s, transform .15s;
+    }
+    .quiz:hover, .quiz:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+    .icon { font-size: 32px; }
+    h2 { margin: 10px 0 4px; font-size: 22px; }
+    .description { margin: 0; color: var(--muted); }
+    .open { margin-top: auto; padding-top: 20px; color: var(--accent); font-weight: 700; }
+    @media (max-width: 560px) {
+      main { padding: 32px 16px; }
+      .quizzes { grid-template-columns: 1fr; }
+      .quiz { min-height: 190px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>מתרגלים אנגלית ✏️</h1>
+      <p>בחרו תרגול כדי להתחיל. ההתקדמות נשמרת בדפדפן.</p>
+    </header>
+    <nav class="quizzes" aria-label="בחירת תרגול">
+      <a class="quiz" href="vocabulary.html">
+        <span class="icon" aria-hidden="true">📚</span>
+        <h2>לומדים מילים</h2>
+        <p class="description">כרטיסיות, תרגול כתיבה, שאלות אמריקאיות ורשימת מילים.</p>
+        <span class="open">לפתיחת תרגול המילים ←</span>
+      </a>
+      <a class="quiz" href="english-practice.html">
+        <span class="icon" aria-hidden="true">🧩</span>
+        <h2>תרגול דקדוק ואנסין</h2>
+        <p class="description">Parts of Speech, זמנים בהווה, פעלי מצב וקטעי קריאה.</p>
+        <span class="open">לפתיחת התרגול ←</span>
+      </a>
+    </nav>
+  </main>
+</body>
+</html>

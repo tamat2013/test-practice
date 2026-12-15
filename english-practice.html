@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תרגול אנגלית – Parts of Speech, Present, Stative Verbs & Unseen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4ef; --card:#ffffff; --ink:#1d2433; --muted:#667085; --line:#e4e0d6;
+  --accent:#2f6fed; --accent-soft:#e8effd;
+  --ok:#1f9d55; --ok-soft:#e3f6ea; --bad:#d33b3b; --bad-soft:#fde9e9;
+  --c1:#7c5cff; --c2:#2f6fed; --c3:#f08a24; --c4:#14a38b; --c5:#d6457a; --c6:#8a6d3b;
+  --shadow:0 1px 2px rgba(20,25,40,.06),0 4px 14px rgba(20,25,40,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14171f; --card:#1d222d; --ink:#eef0f5; --muted:#9aa3b5; --line:#2e3545;
+    --accent:#6b9bff; --accent-soft:#222d49;
+    --ok:#4cc884; --ok-soft:#18332a; --bad:#ff7b7b; --bad-soft:#3a2024;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Heebo',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:17px}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:500}
+.enblock{direction:ltr;text-align:left}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+h1{font-size:24px;margin:0;font-weight:800;letter-spacing:-.2px}
+h1 small{display:block;font-size:14px;font-weight:400;color:var(--muted);margin-top:2px}
+.home-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer}
+.home-btn:hover{border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;text-align:right;font:inherit;color:inherit;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .12s,border-color .12s}
+.topic:hover{transform:translateY(-2px);border-color:var(--accent)}
+.topic::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:6px;background:var(--tc)}
+.topic h2{margin:0 0 4px;font-size:19px}
+.topic .sub{color:var(--muted);font-size:14.5px;margin:0 0 10px}
+.topic .best{font-size:13.5px;color:var(--muted)}
+.topic .best b{color:var(--tc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.tab{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:500;padding:9px;border-radius:9px;cursor:pointer}
+.tab.on{background:var(--accent);color:#fff}
+h3{margin:18px 0 6px;font-size:18px}
+h3:first-child{margin-top:0}
+p{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right;vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:14px}
+.ex{direction:ltr;text-align:left;background:var(--accent-soft);border-radius:10px;padding:8px 12px;margin:6px 0;font-weight:500}
+.ex small{display:block;direction:rtl;text-align:right;font-weight:400;color:var(--muted);font-size:14px}
+.tip{background:var(--ok-soft);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15.5px}
+.warn{background:var(--bad-soft);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15.5px}
+mark{background:transparent;color:var(--accent);font-weight:700}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13.5px;background:var(--accent-soft);color:var(--accent);font-weight:500}
+/* quiz */
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:6px}
+.progress i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:14px}
+.q{direction:ltr;text-align:left;font-size:21px;font-weight:500;line-height:1.5;margin:6px 0 16px}
+.q b{color:var(--accent);background:var(--accent-soft);padding:0 6px;border-radius:6px}
+.blank{display:inline-block;min-width:70px;border-bottom:2.5px solid var(--muted);text-align:center;color:var(--muted)}
+.qinstr{color:var(--muted);font-size:14.5px;margin-bottom:2px}
+.opts{display:grid;gap:9px}
+.opt{direction:ltr;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;font:inherit;font-size:17px;cursor:pointer;transition:border-color .1s,background .1s}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.opt .he{float:right;direction:rtl;color:var(--muted);font-size:14.5px;margin-top:2px}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.typebox{display:flex;gap:8px;direction:ltr}
+.typebox input{flex:1;font:inherit;font-size:19px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-width:0}
+.typebox input:focus{outline:none;border-color:var(--accent)}
+.typebox input.ok{border-color:var(--ok);background:var(--ok-soft)}
+.typebox input.bad{border-color:var(--bad);background:var(--bad-soft)}
+.btn{border:0;background:var(--accent);color:#fff;font:inherit;font-weight:700;border-radius:12px;padding:11px 20px;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn.small{padding:6px 12px;font-size:14.5px;font-weight:500}
+.fb{margin-top:14px;border-radius:12px;padding:12px 14px;font-size:16px}
+.fb.ok{background:var(--ok-soft);color:var(--ok)}
+.fb.bad{background:var(--bad-soft);color:var(--bad)}
+.fb .why{color:var(--ink);margin-top:4px}
+.fb strong{display:block;font-size:17px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:15px;margin-top:10px}
+.score{text-align:center;padding:10px 0}
+.score .big{font-size:56px;font-weight:800;color:var(--accent);line-height:1.1}
+.score .msg{font-size:19px;margin:4px 0 14px}
+.review{text-align:right;margin-top:10px}
+.review .item{border-top:1px solid var(--line);padding:10px 0;font-size:15.5px}
+.review .item .a{direction:ltr;text-align:left}
+.passage{background:var(--accent-soft);border-radius:12px;padding:6px 16px;margin:0 0 16px;font-size:17px;line-height:1.7}
+.passage p{margin:8px 0}
+.textlist .opt{display:block;width:100%}
+.streak{color:var(--c3);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+/* ============ DATA ============ */
+const POS = {
+  noun:{en:'Noun',he:'שם עצם'}, verb:{en:'Verb',he:'פועל'}, adj:{en:'Adjective',he:'שם תואר'},
+  adv:{en:'Adverb',he:'תואר הפועל'}, pron:{en:'Pronoun',he:'כינוי גוף'},
+  prep:{en:'Preposition',he:'מילת יחס'}, conj:{en:'Conjunction',he:'מילת חיבור'}
+};
+/* [sentence with *target*, pos, explanation] */
+const POS_ITEMS = [
+ ['The *dog* barks loudly.','noun','dog הוא חיה – שם של יצור, מקום או דבר.'],
+ ['The dog *barks* loudly.','verb','barks מתאר פעולה – מה הכלב עושה.'],
+ ['The dog barks *loudly*.','adv','loudly מתאר איך הפעולה מתבצעת (ומסתיים ב-ly).'],
+ ['She has a *beautiful* garden.','adj','beautiful מתאר את שם העצם garden.'],
+ ['*They* play football every day.','pron','They מחליף שמות עצם (האנשים) – כינוי גוף.'],
+ ['The book is *on* the table.','prep','on מראה היכן הספר נמצא ביחס לשולחן.'],
+ ['I like tea *and* coffee.','conj','and מחבר בין שני שמות עצם.'],
+ ['My brother *runs* every morning.','verb','runs היא פעולה.'],
+ ['We live in a *small* house.','adj','small מתאר את house.'],
+ ['He speaks *quietly*.','adv','quietly מתאר איך הוא מדבר.'],
+ ['*Maria* is a teacher.','noun','Maria הוא שם פרטי – שם עצם.'],
+ ['I wanted to go, *but* it was raining.','conj','but מחבר בין שני משפטים ומביע ניגוד.'],
+ ['The cat is hiding *under* the bed.','prep','under מציין מיקום.'],
+ ['*She* works in a hospital.','pron','She מחליף שם של אישה.'],
+ ['The *children* are playing in the park.','noun','children – שם עצם ברבים.'],
+ ['Birds *fly* south in winter.','verb','fly היא פעולה.'],
+ ['This soup is very *hot*.','adj','hot מתאר את המרק.'],
+ ['He *always* arrives early.','adv','always מתאר באיזו תדירות – תואר פועל.'],
+ ['I will call you *after* the meeting.','prep','after מציין זמן ביחס לפגישה.'],
+ ['Do you want tea *or* coffee?','conj','or מחבר בין אפשרויות.'],
+ ['Please give *me* the keys.','pron','me – כינוי גוף (מושא).'],
+ ['Her *happiness* was clear to everyone.','noun','happiness – שם עצם מופשט (אי אפשר לגעת בו, אבל זה "דבר").'],
+ ['The students *write* essays.','verb','write – הפעולה במשפט.'],
+ ['The *tall* man is my uncle.','adj','tall מתאר את man.'],
+];
+const POS_EXTRA = [
+ {q:'Which word is the <b>verb</b>?<br>“The students write essays.”',opts:['The','students','write','essays'],ans:'write',ex:'write הוא הפועל – מה התלמידים עושים.'},
+ {q:'Which word is the <b>adjective</b>?<br>“She wears a red dress.”',opts:['She','wears','red','dress'],ans:'red',ex:'red מתאר את שם העצם dress.'},
+ {q:'Which word is the <b>noun</b>?<br>“Tom quickly opened the door.”',opts:['quickly','opened','the','door'],ans:'door',ex:'door הוא דבר – שם עצם. (גם Tom הוא שם עצם!)'},
+ {q:'Which word is the <b>adverb</b>?<br>“The baby slept peacefully.”',opts:['baby','slept','peacefully','The'],ans:'peacefully',ex:'peacefully מתאר איך התינוק ישן.'},
+];
+
+/* type: mc | type ; ans: string or array(accepted) */
+const SIMPLE = [
+ {t:'type',v:'work',q:'She ___ (work) in a bank.',ans:['works'],ex:'גוף שלישי יחיד (he/she/it) – מוסיפים <b>-s</b> לפועל.'},
+ {t:'type',v:'play',q:'They ___ (play) tennis on Sundays.',ans:['play'],ex:'עם they/we/I/you הפועל נשאר בצורת הבסיס.'},
+ {t:'type',v:'watch',q:'He ___ (watch) TV every evening.',ans:['watches'],ex:'פעלים שמסתיימים ב-ch, sh, s, x, o מקבלים <b>-es</b>.'},
+ {t:'type',v:'study',q:'My mother ___ (study) English at night.',ans:['studies'],ex:'פועל שמסתיים בעיצור + y: מחליפים y ב-<b>ies</b>.'},
+ {t:'type',v:'not like',q:'I ___ (not / like) spicy food.',ans:["don't like","do not like"],ex:'שלילה: do not (don\'t) + פועל בסיס.'},
+ {t:'type',v:'not eat',q:'She ___ (not / eat) meat.',ans:["doesn't eat","does not eat"],ex:'עם he/she/it: <b>doesn\'t</b> + פועל בסיס (בלי s!).'},
+ {t:'mc',q:'___ your brother play the guitar?',opts:['Do','Does','Is','Are'],ans:'Does',ex:'שאלה עם your brother (=he): <b>Does</b> + נושא + פועל בסיס.'},
+ {t:'type',v:'rise',q:'The sun ___ (rise) in the east.',ans:['rises'],ex:'עובדה כללית → Present Simple, ו-it מקבל -s.'},
+ {t:'type',v:'boil',q:'Water ___ (boil) at 100 degrees.',ans:['boils'],ex:'עובדה מדעית → Present Simple.'},
+ {t:'type',v:'go',q:'He ___ (go) to school by bus.',ans:['goes'],ex:'go הוא פועל שמקבל <b>-es</b>.'},
+ {t:'type',v:'have',q:'We ___ (have) lunch at one o\'clock.',ans:['have'],ex:'עם we – צורת הבסיס.'},
+ {t:'type',v:'fly',q:'She ___ (fly) to London every month.',ans:['flies'],ex:'עיצור + y → <b>ies</b>.'},
+ {t:'mc',q:'He ___ like coffee.',opts:['do not','does not','is not','not'],ans:'does not',ex:'עם he: does not + פועל בסיס.'},
+ {t:'mc',q:'What time ___ the train leave?',opts:['do','does','is','are'],ans:'does',ex:'the train = it → does. אחרי does הפועל (leave) בלי s.'},
+ {t:'mc',q:'Which sentence is correct?',opts:['She don\'t like pizza.','She doesn\'t likes pizza.','She doesn\'t like pizza.','She not like pizza.'],ans:'She doesn\'t like pizza.',ex:'אחרי doesn\'t הפועל חוזר לצורת הבסיס – בלי s.'},
+ {t:'mc',q:'Which sentence is correct?',opts:['He is always late.','He always is late.','He is late always.','He always late.'],ans:'He is always late.',ex:'תואר הפועל של תדירות (always) בא <b>אחרי</b> is/am/are, אבל <b>לפני</b> פעלים רגילים.'},
+ {t:'type',v:'teach',q:'Tom ___ (teach) math.',ans:['teaches'],ex:'ch → <b>-es</b>.'},
+ {t:'type',v:'not live',q:'My parents ___ (not / live) in Tel Aviv.',ans:["don't live","do not live"],ex:'my parents = they → don\'t.'},
+];
+const PROG = [
+ {t:'type',v:'rain',q:'Look! It ___ (rain).',ans:['is raining'],ex:'"Look!" – קורה ברגע זה → am/is/are + פועל+ing.'},
+ {t:'type',v:'read',q:'I ___ (read) a book right now.',ans:['am reading'],ex:'עם I → <b>am</b> + ing.'},
+ {t:'type',v:'play',q:'They ___ (play) football at the moment.',ans:['are playing'],ex:'they → <b>are</b> + ing.'},
+ {t:'type',v:'run',q:'She ___ (run) in the park.',ans:['is running'],ex:'פועל קצר שמסתיים בתנועה+עיצור: מכפילים את העיצור האחרון (run → running).'},
+ {t:'type',v:'make',q:'He ___ (make) dinner.',ans:['is making'],ex:'פועל שמסתיים ב-e שקטה: מורידים e ומוסיפים ing (make → making).'},
+ {t:'type',v:'not watch',q:'We ___ (not / watch) TV.',ans:["aren't watching","are not watching"],ex:'שלילה: am/is/are + not + פועל+ing.'},
+ {t:'mc',q:'___ you listening to me?',opts:['Do','Does','Are','Is'],ans:'Are',ex:'שאלה ב-Present Progressive: מזיזים את am/is/are לתחילת המשפט.'},
+ {t:'type',v:'sleep',q:'The baby ___ (sleep) now.',ans:['is sleeping'],ex:'now → Present Progressive.'},
+ {t:'type',v:'sit',q:'I ___ (sit) in the library.',ans:['am sitting'],ex:'sit → sitting (מכפילים t).'},
+ {t:'type',v:'write',q:'She ___ (write) a letter.',ans:['is writing'],ex:'write → writing (מורידים e).'},
+ {t:'type',v:'not work',q:'They ___ (not / work) today.',ans:["aren't working","are not working"],ex:'they → are not (aren\'t) + working.'},
+ {t:'mc',q:'What ___ he doing?',opts:['are','is','does','do'],ans:'is',ex:'he → is. Wh-question: מילת שאלה + is + נושא + ing.'},
+ {t:'mc',q:'Which sentence is correct?',opts:['I am knowing the answer.','I know the answer.','I knowing the answer.','I am know the answer.'],ans:'I know the answer.',ex:'know הוא פועל מצב (stative) – לא משתמשים בו ב-Progressive. כך גם love, like, want, need, understand.'},
+ {t:'type',v:'have',q:'She ___ (have) a shower right now.',ans:['is having'],ex:'have במשמעות "לעשות/לקחת" (a shower, lunch) הוא פעולה – מותר Progressive. have במשמעות "יש לי" – לא.'},
+ {t:'type',v:'swim',q:'He ___ (swim) in the pool.',ans:['is swimming'],ex:'swim → swimming (מכפילים m).'},
+ {t:'mc',q:'What is the -ing form of <b>dance</b>?',opts:['dancing','danceing','dansing','dancking'],ans:'dancing',ex:'מסתיים ב-e שקטה → מורידים e.'},
+ {t:'mc',q:'What is the -ing form of <b>stop</b>?',opts:['stoping','stopping','stoppeing','stopeing'],ans:'stopping',ex:'תנועה קצרה + עיצור אחד → מכפילים את העיצור.'},
+ {t:'type',v:'not listen',q:'The students ___ (not / listen) to the teacher.',ans:["aren't listening","are not listening"],ex:'the students = they → are not.'},
+];
+const MIXED = [
+ {t:'mc',q:'She usually ___ coffee, but today she is drinking tea.',opts:['drinks','is drinking','drink','drinking'],ans:'drinks',ex:'usually = הרגל → Present Simple.'},
+ {t:'mc',q:'Listen! The children ___.',opts:['sing','sings','are singing','is singing'],ans:'are singing',ex:'"Listen!" – קורה עכשיו → Progressive.'},
+ {t:'mc',q:'He ___ to work every day by car.',opts:['drives','is driving','drive','driving'],ans:'drives',ex:'every day → Simple.'},
+ {t:'mc',q:'Be quiet! The baby ___.',opts:['sleeps','is sleeping','sleep','are sleeping'],ans:'is sleeping',ex:'ברגע זה → Progressive.'},
+ {t:'mc',q:'Water ___ at 0°C.',opts:['freezes','is freezing','freeze','are freezing'],ans:'freezes',ex:'עובדה מדעית → Simple.'},
+ {t:'mc',q:'You ask a stranger about his job. What do you say?',opts:['What do you do?','What are you doing?','What you do?','What does you do?'],ans:'What do you do?',ex:'"What do you do?" = מה אתה עושה למחייתך. "What are you doing?" = מה אתה עושה ברגע זה.'},
+ {t:'mc',q:'They ___ dinner at the moment.',opts:['have','are having','has','is having'],ans:'are having',ex:'at the moment → Progressive. (have dinner = פעולה).'},
+ {t:'mc',q:'My sister ___ in Haifa. (she lives there permanently)',opts:['lives','is living','live','living'],ans:'lives',ex:'מצב קבוע → Simple.'},
+ {t:'mc',q:'I ___ you very much.',opts:['love','am loving','loves','is loving'],ans:'love',ex:'love הוא פועל מצב → Simple.'},
+ {t:'mc',q:'She ___ her homework right now.',opts:['does','is doing','do','doing'],ans:'is doing',ex:'right now → Progressive.'},
+ {t:'mc',q:'We ___ football on Fridays.',opts:['play','are playing','plays','is playing'],ans:'play',ex:'on Fridays = הרגל קבוע.'},
+ {t:'mc',q:'Look! He ___ a new car.',opts:['drives','is driving','drive','driving'],ans:'is driving',ex:'"Look!" → קורה עכשיו.'},
+ {t:'mc',q:'It ___ a lot in Jerusalem in winter.',opts:['rains','is raining','rain','are raining'],ans:'rains',ex:'כלל כללי על עונה → Simple.'},
+ {t:'mc',q:'I ___ this song. It is my favourite!',opts:['love','am loving','loves','is loving'],ans:'love',ex:'love הוא פועל רגש (מצב) → Simple.'},
+ {t:'mc',q:'Please wait. The manager ___ a phone call at the moment.',opts:['is having','has','have','having'],ans:'is having',ex:'have a call = פעולה, ובנוסף at the moment → Progressive.'},
+ {t:'mc',q:'This pizza ___ great!',opts:['tastes','is tasting','taste','are tasting'],ans:'tastes',ex:'taste במשמעות “יש טעם” הוא פועל מצב.'},
+ {t:'mc',q:'My brother ___ football every Saturday, but today he ___ at home.',opts:['plays / is studying','is playing / studies','plays / studies','play / is studying'],ans:'plays / is studying',ex:'every Saturday → Simple; today (זמני) → Progressive.'},
+ {t:'mc',q:'Why ___ you ___ at me like that?',opts:['do / look','are / looking','does / look','is / looking'],ans:'are / looking',ex:'מתייחסים למה שקורה עכשיו → Progressive.'},
+ {t:'type',v:'cook',q:'My dad usually cooks dinner, but tonight he ___ (not / cook).',ans:["isn't cooking","is not cooking"],ex:'tonight – מצב זמני → Progressive.'},
+];
+
+const STATIVE = [
+ {t:'mc',q:`I ___ the answer.`,opts:[`know`,`am knowing`,`knowing`,`knows`],ans:`know`,ex:`know הוא פועל מצב – לא משתמשים בו ב-Progressive.`},
+ {t:'mc',q:`She ___ three cars.`,opts:[`owns`,`is owning`,`own`,`are owning`],ans:`owns`,ex:`own (להיות הבעלים) הוא פועל מצב. עם she מוסיפים s.`},
+ {t:'type',v:`taste`,q:`This soup ___ (taste) delicious.`,ans:[`tastes`],ex:`taste במשמעות “יש טעם של” הוא פועל מצב → Simple.`},
+ {t:'type',v:`taste`,q:`Right now the chef ___ (taste) the soup.`,ans:[`is tasting`],ex:`taste במשמעות “טועם” הוא פעולה → מותר Progressive.`},
+ {t:'mc',q:`Which sentence is correct?`,opts:[`I am wanting a new phone.`,`I want a new phone.`,`I wanting a new phone.`,`I am want a new phone.`],ans:`I want a new phone.`,ex:`want הוא פועל של רצון – מצב, לכן Simple.`},
+ {t:'type',v:`not understand`,q:`He ___ (not / understand) the question.`,ans:[`doesn't understand`,`does not understand`],ex:`understand הוא פועל מצב → Simple. שלילה עם he: doesn't + פועל בסיס.`},
+ {t:'mc',q:`I ___ she is a great teacher. (my opinion)`,opts:[`think`,`am thinking`,`thinks`,`thinking`],ans:`think`,ex:`think במשמעות “סבור/חושב שזה כך” (דעה) הוא פועל מצב.`},
+ {t:'type',v:`think`,q:`I ___ (think) about my holiday right now.`,ans:[`am thinking`],ex:`think במשמעות “מהרהר, מעבד במחשבה” הוא פעולה → Progressive.`},
+ {t:'type',v:`have`,q:`She ___ (have) two brothers.`,ans:[`has`],ex:`have במשמעות “יש לה” (בעלות) הוא פועל מצב → Simple, ועם she זה has.`},
+ {t:'type',v:`have`,q:`We ___ (have) dinner now.`,ans:[`are having`],ex:`have dinner = לאכול ארוחה – פעולה → Progressive מותר.`},
+ {t:'mc',q:`Which verb is NOT a stative verb?`,opts:[`love`,`need`,`belong`,`run`],ans:`run`,ex:`run היא פעולה פיזית. love, need ו-belong הם פעלי מצב.`},
+ {t:'type',v:`smell`,q:`The cake ___ (smell) wonderful.`,ans:[`smells`],ex:`smell במשמעות “יש לו ריח” הוא פועל מצב → Simple.`},
+ {t:'type',v:`smell`,q:`She ___ (smell) the flowers in the garden.`,ans:[`is smelling`],ex:`כאן היא מריחה בכוונה – פעולה → Progressive.`},
+ {t:'mc',q:`This bag ___ to my sister.`,opts:[`belongs`,`is belonging`,`belong`,`belonging`],ans:`belongs`,ex:`belong (שייך ל-) הוא פועל מצב.`},
+ {t:'type',v:`not remember`,q:`I ___ (not / remember) his name.`,ans:[`don't remember`,`do not remember`],ex:`remember הוא פועל מצב → Simple.`},
+ {t:'mc',q:`Which sentence is correct?`,opts:[`She is hating spiders.`,`She hates spiders.`,`She is hate spiders.`,`She hating spiders.`],ans:`She hates spiders.`,ex:`hate הוא פועל רגש → Simple.`},
+ {t:'type',v:`cost`,q:`This jacket ___ (cost) 200 shekels.`,ans:[`costs`],ex:`cost הוא פועל מצב → Simple, ועם it/this מוסיפים s.`},
+ {t:'mc',q:`Look! He ___ so happy.`,opts:[`seems`,`is seeming`,`seem`,`seeming`],ans:`seems`,ex:`seem הוא פועל מצב. גם “Look!” לא הופך אותו ל-Progressive.`},
+ {t:'mc',q:`I ___ what you mean. (= I understand)`,opts:[`see`,`am seeing`,`sees`,`seeing`],ans:`see`,ex:`see במשמעות “מבין” הוא פועל מצב.`},
+ {t:'type',v:`see`,q:`She ___ (see) her dentist tomorrow.`,ans:[`is seeing`],ex:`see במשמעות “נפגשת עם” הוא פעולה, ו-Progressive מתאים לתוכנית קרובה.`},
+ {t:'mc',q:`Which sentence is correct?`,opts:[`They are needing help.`,`They need help.`,`They needing help.`,`They are need help.`],ans:`They need help.`,ex:`need הוא פועל מצב.`},
+ {t:'mc',q:`The students ___ the lesson now, so they are quiet.`,opts:[`understand`,`are understanding`,`understands`,`understanding`],ans:`understand`,ex:`גם עם now – understand נשאר ב-Simple כי הוא פועל מצב.`},
+];
+
+const UNSEEN = [
+ {
+  title:`Maya the Marine Biologist`, level:`קל-בינוני`,
+  passage:`<p>Maya is a marine biologist who works at a research station on the coast of Eilat. Every morning she wakes up at five o'clock and goes to the beach to check the water. She measures the temperature and writes down her results in a notebook.</p><p>Maya loves her job because she enjoys being close to the sea, but she doesn't like writing long reports. At the moment, she is studying a group of dolphins that live near the station. This week she is also training two students, who are learning how to use the equipment.</p><p>Maya believes that people need to protect the oceans, so she often gives talks at local schools.</p>`,
+  qs:[
+   {t:`mc`,q:`Where does Maya work?`,opts:[`At a research station on the coast`,`At a school`,`At a hospital`,`On a ship`],ans:`At a research station on the coast`,ex:`המשפט הראשון: “works at a research station on the coast of Eilat”.`},
+   {t:`mc`,q:`What does Maya do first every morning?`,opts:[`She goes to the beach to check the water.`,`She writes long reports.`,`She gives a talk at school.`,`She trains her students.`],ans:`She goes to the beach to check the water.`,ex:`היא מתעוררת בחמש והולכת לחוף לבדוק את המים.`},
+   {t:`mc`,fixed:true,q:`True or False: Maya likes writing long reports.`,opts:[`True`,`False`],ans:`False`,ex:`כתוב “she doesn't like writing long reports”.`},
+   {t:`mc`,q:`What is Maya doing at the moment?`,opts:[`Studying a group of dolphins`,`Writing a long report`,`Giving a talk at school`,`Measuring the temperature`],ans:`Studying a group of dolphins`,ex:`“At the moment, she is studying a group of dolphins”.`},
+   {t:`mc`,q:`The word “equipment” in the text means:`,opts:[`tools and machines used for a job`,`a group of students`,`a kind of sea animal`,`a long report`],ans:`tools and machines used for a job`,ex:`הסטודנטים לומדים להשתמש ב-equipment – כלי העבודה.`},
+   {t:`mc`,q:`Which verb in the text is a stative verb?`,opts:[`loves`,`goes`,`measures`,`wakes up`],ans:`loves`,ex:`loves הוא פועל רגש (מצב). השאר הם פעולות.`},
+   {t:`mc`,q:`Why does Maya give talks at local schools?`,opts:[`She believes people need to protect the oceans.`,`She wants to find a new job.`,`She is afraid of dolphins.`,`She needs money for the station.`],ans:`She believes people need to protect the oceans.`,ex:`“Maya believes that people need to protect the oceans, so she often gives talks…”.`},
+   {t:`mc`,q:`Why does the text say “she is also training two students”?`,opts:[`It is happening this week, a temporary situation.`,`It is a fact that is always true.`,`It happens every day at five o'clock.`,`It is a stative verb.`],ans:`It is happening this week, a temporary situation.`,ex:`“This week” + Progressive = מצב זמני.`},
+  ]
+ },
+ {
+  title:`Learning Online`, level:`בינוני`,
+  passage:`<p>Daniel is sixteen and he lives in a small village in the north of Israel. There is no music school near his house, so he takes guitar lessons online. Every Tuesday at six o'clock, he sits in front of his computer and sees his teacher, Noa, on the screen. She lives in Tel Aviv, more than one hundred kilometres away.</p><p>Right now, Daniel is learning a difficult song, and he needs a lot of practice. Noa thinks he is making great progress, although he sometimes forgets to practise during the week. Daniel knows that he must work harder, but he feels happy because he sees the improvement.</p><p>Next month he is playing in a school concert.</p>`,
+  qs:[
+   {t:`mc`,q:`Why does Daniel take his guitar lessons online?`,opts:[`There is no music school near his home.`,`He doesn't like his old teacher.`,`He is too busy in the evenings.`,`He wants to move to Tel Aviv.`],ans:`There is no music school near his home.`,ex:`“There is no music school near his house, so he takes guitar lessons online.”`},
+   {t:`mc`,q:`When does Daniel have his lesson?`,opts:[`Every Tuesday at six o'clock`,`Every day at six o'clock`,`Every Friday at six o'clock`,`Next month`],ans:`Every Tuesday at six o'clock`,ex:`פרט במפורש בטקסט.`},
+   {t:`mc`,fixed:true,q:`True or False: Noa lives in the same village as Daniel.`,opts:[`True`,`False`],ans:`False`,ex:`Noa גרה בתל אביב, יותר ממאה ק״מ משם.`},
+   {t:`mc`,q:`What does Noa think about Daniel?`,opts:[`He is making great progress.`,`He never practises.`,`He is too young for the concert.`,`He needs a new guitar.`],ans:`He is making great progress.`,ex:`“Noa thinks he is making great progress”.`},
+   {t:`mc`,q:`The word “improvement” means:`,opts:[`becoming better`,`feeling tired`,`making a mistake`,`playing slowly`],ans:`becoming better`,ex:`Daniel שמח כי הוא רואה שהוא משתפר.`},
+   {t:`mc`,q:`Which sentence contains a stative verb?`,opts:[`Daniel knows that he must work harder.`,`Daniel is learning a difficult song.`,`Daniel takes guitar lessons online.`,`He sits in front of his computer.`],ans:`Daniel knows that he must work harder.`,ex:`know הוא פועל מצב. is learning ו-sits הם פעולות, ו-takes הוא פעולה שחוזרת.`},
+   {t:`mc`,q:`“Next month he is playing in a school concert.” Why is Present Progressive used here?`,opts:[`It talks about a planned event in the future.`,`It happens right now.`,`It is a scientific fact.`,`It describes a feeling.`],ans:`It talks about a planned event in the future.`,ex:`Present Progressive + זמן עתידי = תוכנית שכבר סוכמה.`},
+   {t:`mc`,q:`What is Daniel's problem?`,opts:[`He sometimes forgets to practise during the week.`,`He can't hear his teacher.`,`He doesn't like the song.`,`He doesn't have a computer.`],ans:`He sometimes forgets to practise during the week.`,ex:`“…although he sometimes forgets to practise during the week.”`},
+  ]
+ },
+ {
+  title:`The Night Market`, level:`בינוני`,
+  passage:`<p>Every Friday evening the old market in our town turns into a busy night market. Hundreds of people come to buy fresh food and handmade gifts. At this moment, my uncle Sami is selling hot sweet potatoes at his stall, and a long line of customers is waiting patiently in front of him.</p><p>The smell of grilled corn fills the air, and a street musician is playing an old song. Sami works here every Friday and he knows most of the customers by name. Tourists often take photos because they want to remember the colourful atmosphere.</p><p>I don't like crowded places, but I love this market. It reminds me of my childhood.</p>`,
+  qs:[
+   {t:`mc`,q:`How often does the night market take place?`,opts:[`Every Friday evening`,`Every day`,`Once a month`,`Only in summer`],ans:`Every Friday evening`,ex:`המשפט הראשון בטקסט.`},
+   {t:`mc`,q:`What is Sami selling?`,opts:[`Hot sweet potatoes`,`Grilled corn`,`Handmade gifts`,`Old songs`],ans:`Hot sweet potatoes`,ex:`“my uncle Sami is selling hot sweet potatoes”. (התירס מעל הגריל הוא רק הריח באוויר.)`},
+   {t:`mc`,fixed:true,q:`True or False: Sami doesn't know the customers.`,opts:[`True`,`False`],ans:`False`,ex:`“he knows most of the customers by name”.`},
+   {t:`mc`,q:`Why do tourists take photos?`,opts:[`They want to remember the colourful atmosphere.`,`They are lost.`,`They want to buy the stalls.`,`They don't like the music.`],ans:`They want to remember the colourful atmosphere.`,ex:`“…because they want to remember the colourful atmosphere”.`},
+   {t:`mc`,q:`The word “stall” means:`,opts:[`a small shop or table where things are sold`,`a kind of food`,`a type of music`,`a long line of people`],ans:`a small shop or table where things are sold`,ex:`Sami מוכר בתוכו בטטות – דוכן.`},
+   {t:`mc`,q:`Which verb in the text is a stative verb?`,opts:[`want`,`take`,`come`,`turns`],ans:`want`,ex:`want הוא פועל רצון (מצב). take, come ו-turns הם פעולות.`},
+   {t:`mc`,q:`How does the writer feel about the market?`,opts:[`He or she loves it, although it is crowded.`,`He or she hates it.`,`He or she is afraid of it.`,`He or she never goes there.`],ans:`He or she loves it, although it is crowded.`,ex:`“I don't like crowded places, but I love this market.”`},
+   {t:`mc`,q:`“A street musician is playing an old song.” Why is Present Progressive used?`,opts:[`It is happening at this moment.`,`It happens every Friday.`,`It is a stative verb.`,`It is a rule of science.`],ans:`It is happening at this moment.`,ex:`התיאור מתייחס למה שקורה כרגע (At this moment...).`},
+  ]
+ },
+];
+
+const TOPICS = {
+  pos:{title:'Parts of Speech',he:'חלקי דיבר',sub:'שם עצם, פועל, תואר ועוד – לזהות כל מילה',color:'var(--c1)',emoji:'🧩'},
+  simple:{title:'Present Simple',he:'הווה פשוט',sub:'הרגלים, עובדות ולוחות זמנים',color:'var(--c2)',emoji:'📅'},
+  prog:{title:'Present Progressive',he:'הווה ממשיך',sub:'מה קורה ברגע זה ובתקופה הנוכחית',color:'var(--c3)',emoji:'⏳'},
+  stative:{title:'Stative Verbs',he:'פעלי מצב',sub:'know, love, want... למה אין להם Progressive?',color:'var(--c5)',emoji:'🧠'},
+  mixed:{title:'Mixed Practice',he:'תרגול מעורב',sub:'Simple או Progressive? להחליט נכון',color:'var(--c4)',emoji:'🎯'},
+  unseen:{title:'Unseen',he:'קטע קריאה ושאלות',sub:'קוראים טקסט חדש ועונים על שאלות',color:'var(--c6)',emoji:'📖'},
+};
+
+/* ============ LESSONS ============ */
+const LESSON = {
+pos:`
+<h3>מהם חלקי דיבר?</h3>
+<p>כל מילה במשפט משחקת תפקיד. כשיודעים מה התפקיד, קל יותר לבנות משפטים נכונים ולהבין זמנים כמו Present Simple.</p>
+<table>
+<tr><th>חלק דיבר</th><th>מה זה?</th><th>דוגמה</th></tr>
+<tr><td><span class="en">Noun</span><br>שם עצם</td><td>אדם, מקום, דבר או רעיון</td><td class="enblock">teacher, Tel Aviv, book, <mark>freedom</mark></td></tr>
+<tr><td><span class="en">Verb</span><br>פועל</td><td>פעולה או מצב</td><td class="enblock">run, eat, <mark>is</mark>, know</td></tr>
+<tr><td><span class="en">Adjective</span><br>שם תואר</td><td>מתאר שם עצם</td><td class="enblock">big, red, <mark>interesting</mark></td></tr>
+<tr><td><span class="en">Adverb</span><br>תואר הפועל</td><td>מתאר פועל (איך? מתי? כל כמה זמן?)</td><td class="enblock">quickly, <mark>always</mark>, here</td></tr>
+<tr><td><span class="en">Pronoun</span><br>כינוי גוף</td><td>מחליף שם עצם</td><td class="enblock">I, you, he, she, it, we, they, <mark>me</mark></td></tr>
+<tr><td><span class="en">Preposition</span><br>מילת יחס</td><td>מקום, זמן, כיוון</td><td class="enblock">in, on, under, <mark>after</mark>, to</td></tr>
+<tr><td><span class="en">Conjunction</span><br>מילת חיבור</td><td>מחברת מילים או משפטים</td><td class="enblock">and, but, <mark>or</mark>, because</td></tr>
+</table>
+<div class="ex">The <mark>tall</mark> teacher <mark>speaks</mark> <mark>clearly</mark> <mark>and</mark> <mark>she</mark> works <mark>in</mark> a school.<small>tall = תואר · teacher = שם עצם · speaks = פועל · clearly = תואר פועל · and = חיבור · she = כינוי · in = מילת יחס</small></div>
+<div class="tip">💡 טריק: מילה אחת יכולה להיות בחלק דיבר שונה לפי המשפט. <span class="en">I <mark>run</mark> every day</span> (פועל) לעומת <span class="en">I went for a <mark>run</mark></span> (שם עצם). תמיד שואלים: מה התפקיד שלה כאן?</div>`,
+
+simple:`
+<h3>מתי משתמשים?</h3>
+<table>
+<tr><th>שימוש</th><th>דוגמה</th></tr>
+<tr><td>הרגלים ושגרה</td><td class="enblock">I wake up at 6 every day.</td></tr>
+<tr><td>עובדות ואמיתות</td><td class="enblock">The Earth goes around the sun.</td></tr>
+<tr><td>לוחות זמנים</td><td class="enblock">The train leaves at 8:00.</td></tr>
+<tr><td>מצבים קבועים</td><td class="enblock">She lives in Haifa.</td></tr>
+</table>
+<p><b>מילות זמן:</b> <span class="en">always, usually, often, sometimes, never, every day, on Mondays</span></p>
+<h3>הצורה</h3>
+<table>
+<tr><th></th><th>חיובי</th><th>שלילי</th><th>שאלה</th></tr>
+<tr><td class="enblock">I / you / we / they</td><td class="enblock">work</td><td class="enblock">don't work</td><td class="enblock">Do they work?</td></tr>
+<tr><td class="enblock">he / she / it</td><td class="enblock"><mark>works</mark></td><td class="enblock">doesn't work</td><td class="enblock">Does she work?</td></tr>
+</table>
+<h3>איך מוסיפים s לגוף שלישי?</h3>
+<table>
+<tr><th>סיומת</th><th>כלל</th><th>דוגמה</th></tr>
+<tr><td>רגיל</td><td>+s</td><td class="enblock">work → works</td></tr>
+<tr><td>ch, sh, s, x, o</td><td>+es</td><td class="enblock">watch → watches, go → goes</td></tr>
+<tr><td>עיצור + y</td><td>y → ies</td><td class="enblock">study → studies</td></tr>
+<tr><td>תנועה + y</td><td>+s</td><td class="enblock">play → plays</td></tr>
+</table>
+<div class="warn">⚠️ אחרי <span class="en">does / doesn't</span> הפועל חוזר לצורת הבסיס: <span class="en">She doesn't <mark>like</mark></span> – לא <s class="en">likes</s>.</div>
+<div class="tip">💡 תואר פועל של תדירות: <b>אחרי</b> <span class="en">be</span> (<span class="en">He is <mark>always</mark> late</span>) ו<b>לפני</b> פועל רגיל (<span class="en">He <mark>always</mark> arrives</span>).</div>`,
+
+prog:`
+<h3>מתי משתמשים?</h3>
+<table>
+<tr><th>שימוש</th><th>דוגמה</th></tr>
+<tr><td>קורה ברגע זה</td><td class="enblock">I am reading right now.</td></tr>
+<tr><td>תקופה זמנית</td><td class="enblock">She is studying for exams this week.</td></tr>
+<tr><td>תוכנית קרובה</td><td class="enblock">We are flying to Rome tomorrow.</td></tr>
+</table>
+<p><b>מילות זמן:</b> <span class="en">now, right now, at the moment, today, this week, Look!, Listen!</span></p>
+<h3>הצורה: am / is / are + פועל+ing</h3>
+<table>
+<tr><th></th><th>חיובי</th><th>שלילי</th><th>שאלה</th></tr>
+<tr><td class="enblock">I</td><td class="enblock">am working</td><td class="enblock">am not working</td><td class="enblock">Am I working?</td></tr>
+<tr><td class="enblock">he / she / it</td><td class="enblock">is working</td><td class="enblock">isn't working</td><td class="enblock">Is she working?</td></tr>
+<tr><td class="enblock">you / we / they</td><td class="enblock">are working</td><td class="enblock">aren't working</td><td class="enblock">Are they working?</td></tr>
+</table>
+<h3>איך כותבים ing?</h3>
+<table>
+<tr><th>כלל</th><th>דוגמה</th></tr>
+<tr><td>רגיל: +ing</td><td class="enblock">play → playing</td></tr>
+<tr><td>מסתיים ב-e שקטה: מורידים e</td><td class="enblock">make → making, write → writing</td></tr>
+<tr><td>תנועה קצרה + עיצור: מכפילים</td><td class="enblock">run → running, sit → sitting, swim → swimming</td></tr>
+</table>
+<div class="warn">⚠️ <b>פעלי מצב</b> (stative) בדרך כלל לא ב-Progressive: <span class="en">know, love, like, want, need, understand, believe</span>.<br><span class="en">I <mark>know</mark> him</span> ✅ · <s class="en">I am knowing him</s> ❌</div>`,
+
+mixed:`
+<h3>Simple או Progressive?</h3>
+<table>
+<tr><th></th><th>Present Simple</th><th>Present Progressive</th></tr>
+<tr><td>רעיון</td><td>קבוע, שגרה, עובדה</td><td>עכשיו, זמני</td></tr>
+<tr><td>צורה</td><td class="enblock">V / V+s</td><td class="enblock">am/is/are + V-ing</td></tr>
+<tr><td>מילות זמן</td><td class="enblock">always, usually, every day</td><td class="enblock">now, at the moment, Look!</td></tr>
+<tr><td>דוגמה</td><td class="enblock">He plays tennis.</td><td class="enblock">He is playing tennis.</td></tr>
+<tr><td>מובן</td><td>הוא משחק טניס (בדרך כלל)</td><td>הוא משחק טניס (ברגע זה)</td></tr>
+</table>
+<div class="tip">💡 שאלו את עצמכם: האם זה קורה <b>כל הזמן / בדרך כלל</b> (Simple) או <b>ברגע זה / זמנית</b> (Progressive)?</div>
+<div class="ex">What do you do?<small>מה אתה עובד? (מקצוע)</small></div>
+<div class="ex">What are you doing?<small>מה אתה עושה עכשיו?</small></div>`,
+};
+
+LESSON.stative = `
+<h3>מהם פעלי מצב (Stative Verbs)?</h3>
+<p>פעלי מצב מתארים <b>מצב, רגש, מחשבה או בעלות</b> – לא פעולה שאפשר “לראות” מתרחשת. לכן הם כמעט תמיד ב-<b>Present Simple</b>, גם כשזה קורה ברגע זה.</p>
+<div class="ex">I <mark>know</mark> the answer. ✅<small>אני יודע את התשובה</small></div>
+<div class="ex">I am knowing the answer. ❌</div>
+<table>
+<tr><th>קבוצה</th><th>פעלים</th></tr>
+<tr><td>מחשבות ודעות</td><td class="enblock">know, believe, understand, remember, forget, think (= opinion), doubt</td></tr>
+<tr><td>רגשות ורצונות</td><td class="enblock">love, like, hate, prefer, want, need, wish</td></tr>
+<tr><td>חושים ותחושה</td><td class="enblock">see, hear, smell, taste, seem, look (= seems), sound</td></tr>
+<tr><td>בעלות ומצבים</td><td class="enblock">have (= own), own, belong, cost, mean, contain</td></tr>
+</table>
+<h3>פעלים עם שתי משמעויות</h3>
+<p>חלק מהפעלים הם פעלי מצב במשמעות אחת ופעולה במשמעות אחרת. במשמעות של <b>פעולה</b> מותר Progressive:</p>
+<table>
+<tr><th>פועל</th><th>מצב (Simple)</th><th>פעולה (Progressive)</th></tr>
+<tr><td class="enblock">think</td><td class="enblock">I think it's good. (דעה)</td><td class="enblock">I'm thinking about it. (מהרהר)</td></tr>
+<tr><td class="enblock">have</td><td class="enblock">She has a car. (בעלות)</td><td class="enblock">She is having lunch. (אוכלת)</td></tr>
+<tr><td class="enblock">see</td><td class="enblock">I see what you mean. (מבין)</td><td class="enblock">I'm seeing my doctor. (נפגש)</td></tr>
+<tr><td class="enblock">taste</td><td class="enblock">It tastes great. (טעם)</td><td class="enblock">He is tasting the soup. (טועם)</td></tr>
+<tr><td class="enblock">smell</td><td class="enblock">It smells nice. (ריח)</td><td class="enblock">She is smelling a rose. (מריחה)</td></tr>
+</table>
+<div class="tip">💡 שאלו: האם הפועל מתאר <b>מצב</b> (אין “פעולה” שמתבצעת) או <b>פעולה</b> שאפשר לעשות בכוונה? אם זה מצב – Simple.</div>`;
+
+LESSON.unseen = `
+<h3>איך מתמודדים עם Unseen?</h3>
+<p>Unseen הוא טקסט שלא ראיתם קודם, ואחריו שאלות. לא צריך להבין כל מילה כדי לענות נכון.</p>
+<table>
+<tr><th>שלב</th><th>מה עושים</th></tr>
+<tr><td>1</td><td>קוראים את השאלות <b>קודם</b>, כדי לדעת מה לחפש.</td></tr>
+<tr><td>2</td><td>קוראים את הטקסט פעם אחת ברצף, ומבינים את הרעיון הכללי.</td></tr>
+<tr><td>3</td><td>חוזרים לטקסט ומחפשים את התשובה לכל שאלה. התשובה כמעט תמיד כתובה שם.</td></tr>
+<tr><td>4</td><td>מסמנים בטקסט את המשפט שהתשובה נמצאת בו.</td></tr>
+</table>
+<h3>סוגי שאלות</h3>
+<table>
+<tr><th>סוג</th><th>טיפ</th></tr>
+<tr><td><span class="en">Detail</span><br>פרט</td><td>מחפשים מילות מפתח מהשאלה בטקסט.</td></tr>
+<tr><td><span class="en">True / False</span></td><td>משווים מילה במילה. שימו לב ל-<span class="en">not, never, always</span>.</td></tr>
+<tr><td><span class="en">Vocabulary in context</span></td><td>קוראים את המשפט סביב המילה ומנחשים לפי ההקשר.</td></tr>
+<tr><td><span class="en">Inference</span><br>הסקה</td><td>התשובה לא כתובה ישירות, אבל אפשר להבין אותה ממה שכתוב.</td></tr>
+<tr><td><span class="en">Grammar</span></td><td>שואלים: זה הרגל, עובדה, מצב או משהו שקורה עכשיו?</td></tr>
+</table>
+<div class="tip">💡 תשובות שנראות “כמעט נכונות” הן לרוב מלכודת. בודקים שהמשפט שלם ושכל מילה בו נתמכת בטקסט.</div>`;
+
+/* ============ STATE / HELPERS ============ */
+const app = document.getElementById('app');
+const state = {view:'home', topic:null, tab:'learn', quiz:null};
+let best = {};
+try { best = JSON.parse(localStorage.getItem('eng-best')||'{}'); } catch(e){}
+function saveBest(){ try{ localStorage.setItem('eng-best', JSON.stringify(best)); }catch(e){} }
+
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+const norm = s => s.toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'');
+
+function buildPOS(){
+  const keys = Object.keys(POS);
+  const items = POS_ITEMS.map(([s,pos,ex])=>{
+    const m = s.match(/\*(.+?)\*/);
+    const html = s.replace(/\*(.+?)\*/,'<b>$1</b>');
+    const others = shuffle(keys.filter(k=>k!==pos)).slice(0,3);
+    return {t:'mc',pos:true,q:html,instr:`What part of speech is <b>${m[1]}</b>?`.replace(/<b>/g,'').replace(/<\/b>/g,''),
+      opts:shuffle([pos,...others]).map(k=>POS[k].en),ans:POS[pos].en,ex};
+  });
+  return items.concat(POS_EXTRA.map(e=>({t:'mc',...e})));
+}
+function questionsFor(topic){
+  if(topic==='pos') return buildPOS();
+  if(topic==='simple') return SIMPLE;
+  if(topic==='prog') return PROG;
+  if(topic==='stative') return STATIVE;
+  return MIXED;
+}
+
+/* ============ VIEWS ============ */
+function render(){
+  if(state.view==='home') return renderHome();
+  renderTopic();
+}
+function header(){
+  const t = state.topic ? TOPICS[state.topic] : null;
+  return `<header class="top">
+    <h1>${t ? `<span class="en">${t.title}</span> ${t.emoji}<small>${t.he}</small>` : `English Practice ✏️<small>תרגול אנגלית: חלקי דיבר · Present Simple · Progressive · Stative · Unseen</small>`}</h1>
+    ${t ? `<button class="home-btn" onclick="goHome()">→ חזרה</button>` : ''}
+  </header>`;
+}
+function renderHome(){
+  app.innerHTML = header() + `<div class="grid">` + Object.entries(TOPICS).map(([k,t])=>`
+    <button class="topic" style="--tc:${t.color}" onclick="openTopic('${k}')">
+      <h2>${t.emoji} <span class="en">${t.title}</span></h2>
+      <div style="font-weight:500;margin-bottom:2px">${t.he}</div>
+      <p class="sub">${t.sub}</p>
+      <div class="best">${best[k]!=null ? `שיא: <b>${best[k]}%</b>` : 'עוד לא תרגלת'}</div>
+    </button>`).join('') + `</div>
+    <p class="hint" style="text-align:center;margin-top:22px">מומלץ להתחיל בהסבר, ואז לתרגל. אפשר לחזור על התרגול כמה פעמים שרוצים 🙂</p>`;
+}
+function renderTopic(){
+  const k = state.topic;
+  const tabs = `<div class="tabs">
+    <button class="tab ${state.tab==='learn'?'on':''}" onclick="setTab('learn')">📖 הסבר</button>
+    <button class="tab ${state.tab==='practice'?'on':''}" onclick="setTab('practice')">✍️ תרגול</button></div>`;
+  let body = '';
+  if(state.tab==='learn'){
+    body = `<div class="card">${LESSON[k]}</div><div style="text-align:center"><button class="btn" onclick="setTab('practice')">מתחילים לתרגל ←</button></div>`;
+  } else {
+    body = state.quiz ? quizHTML() : startHTML();
+  }
+  app.innerHTML = header()+tabs+body;
+  const inp = document.getElementById('ans');
+  if(inp && !inp.disabled) inp.focus();
+}
+function startHTML(){
+  if(state.topic==='unseen') return `<div class="card textlist"><p class="qinstr">בחרו קטע לקריאה. כל קטע מלווה ב-8 שאלות.</p><div class="opts">`+UNSEEN.map((u,i)=>`<button class="opt" onclick="startText(${i})"><span class="en">${u.title}</span><span class="he">רמה: ${u.level} · ${u.qs.length} שאלות</span></button>`).join('')+`</div></div>`;
+  const n = questionsFor(state.topic).length;
+  return `<div class="card score">
+    <div style="font-size:46px">${TOPICS[state.topic].emoji}</div>
+    <div class="msg">${n} שאלות מחכות לך</div>
+    <p class="hint">${state.topic==='pos'?'בחרו את חלק הדיבר של המילה המודגשת.':'בחרו תשובה או הקלידו את הצורה הנכונה של הפועל.'}</p>
+    <button class="btn" onclick="startQuiz()">התחל</button></div>`;
+}
+function quizHTML(){
+  const Q = state.quiz;
+  if(Q.done) return doneHTML();
+  const q = Q.list[Q.i];
+  const pct = Math.round(Q.i/Q.list.length*100);
+  let qHtml = q.q.replace(/___/g,'<span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>');
+  let instr = q.pos ? `<div class="qinstr">${q.instr}</div>` : (q.t==='type' ? `<div class="qinstr">הקלידו את הצורה הנכונה (${q.v ? q.v : ''})</div>` : '');
+  if(q.t==='type') instr = `<div class="qinstr">הקלידו את הצורה הנכונה – verb: <span class="en">${q.v}</span></div>`;
+  let input;
+  if(q.t==='mc'){
+    input = `<div class="opts">`+q.opts.map((o,idx)=>{
+      const he = q.pos ? `<span class="he">${Object.values(POS).find(p=>p.en===o).he}</span>` : '';
+      return `<button class="opt" data-o="${idx}" onclick="pickMC(${idx})">${o}${he}</button>`;
+    }).join('')+`</div>`;
+  } else {
+    input = `<div class="typebox"><input id="ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type here…" onkeydown="if(event.key==='Enter')checkType()"><button class="btn" id="chk" onclick="checkType()">בדיקה</button></div>`;
+  }
+  return `<div class="card">
+    <div class="progress"><i style="width:${pct}%"></i></div>
+    <div class="meta"><span>שאלה ${Q.i+1} מתוך ${Q.list.length}</span><span>${Q.streak>1?`<span class="streak">🔥 ${Q.streak} ברצף</span> · `:''}ניקוד: ${Q.score}</span></div>
+    ${Q.passage?`<div class="passage enblock">${Q.passage}</div>`:''}
+    ${instr}
+    <div class="q">${qHtml}</div>
+    ${input}
+    <div id="fb"></div>
+    <div class="hint" id="hintbox">${q.t==='type' && q.ex ? `<button class="btn ghost small" onclick="showHint()">💡 רמז</button>` : ''}</div>
+  </div>`;
+}
+function doneHTML(){
+  const Q = state.quiz, total = Q.list.length;
+  const pct = Math.round(Q.score/total*100);
+  const msg = pct>=90?'מצוין! שולט/ת בחומר 🏆':pct>=70?'כל הכבוד! כמעט שם 👏':pct>=50?'התחלה טובה, עוד קצת תרגול 💪':'לא נורא – חזרו להסבר ונסו שוב 📖';
+  const wrong = Q.wrong.map(w=>`<div class="item"><div class="a">${w.q.replace(/___/g,'<b>___</b>')}</div><div>✅ <span class="en">${Array.isArray(w.ans)?w.ans[0]:w.ans}</span> — ${w.ex}</div></div>`).join('');
+  return `<div class="card score">
+    <div class="big">${pct}%</div>
+    <div class="msg">${Q.score} מתוך ${total} · ${msg}</div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn" onclick="${state.topic==='unseen'?`startText(${Q.textIdx})`:'startQuiz()'}">סבב חדש</button>
+      ${Q.wrong.length?`<button class="btn ghost" onclick="retryWrong()">תרגול הטעויות (${Q.wrong.length})</button>`:''}
+      <button class="btn ghost" onclick="setTab('learn')">חזרה להסבר</button>
+    </div>
+    ${Q.wrong.length?`<div class="review"><h3>לחזרה:</h3>${wrong}</div>`:''}
+  </div>`;
+}
+
+/* ============ ACTIONS ============ */
+function goHome(){ state.view='home'; state.topic=null; state.quiz=null; state.tab='learn'; render(); window.scrollTo(0,0); }
+function openTopic(k){ state.view='topic'; state.topic=k; state.tab='learn'; state.quiz=null; render(); window.scrollTo(0,0); }
+function setTab(t){ state.tab=t; if(t==='learn') state.quiz=null; render(); window.scrollTo(0,0); }
+function startQuiz(list, extra){
+  extra = extra||{};
+  const base = list || shuffle(questionsFor(state.topic));
+  const l = base.map(q=> (q.t==='mc' && !q.fixed && !q.pos) ? {...q, opts:shuffle(q.opts)} : q);
+  state.quiz = {list:l,i:0,score:0,streak:0,wrong:[],answered:false,done:false,
+    full: extra.full!==undefined ? extra.full : !list, passage:extra.passage||null, textIdx:extra.textIdx};
+  state.tab='practice'; render();
+}
+function startText(i){ startQuiz(UNSEEN[i].qs,{full:true,passage:UNSEEN[i].passage,textIdx:i}); }
+function retryWrong(){ const Q=state.quiz; startQuiz(shuffle(Q.wrong),{full:false,passage:Q.passage,textIdx:Q.textIdx}); }
+function showHint(){
+  const q = state.quiz.list[state.quiz.i];
+  const a = Array.isArray(q.ans)?q.ans[0]:q.ans;
+  const hint = q.ex.replace(/<[^>]+>/g,'').split(/[.:–-]/)[0];
+  document.getElementById('hintbox').innerHTML = `💡 ${hint}`;
+}
+function finishAnswer(ok, q){
+  const Q = state.quiz;
+  Q.answered = true;
+  if(ok){ Q.score++; Q.streak++; } else { Q.streak=0; if(!Q.wrong.includes(q)) Q.wrong.push(q); }
+  const last = Q.i === Q.list.length-1;
+  const ans = Array.isArray(q.ans)?q.ans[0]:q.ans;
+  document.getElementById('fb').innerHTML = `<div class="fb ${ok?'ok':'bad'}">
+    <strong>${ok?'נכון! ✓':'לא בדיוק ✗'}${ok?'':` — התשובה: <span class="en">${ans}</span>`}</strong>
+    <div class="why">${q.ex}</div></div>
+    <div class="row"><span></span><button class="btn" id="next" onclick="next()">${last?'סיום':'הבא ←'}</button></div>`;
+  const hb=document.getElementById('hintbox'); if(hb) hb.innerHTML='';
+  const nb=document.getElementById('next'); if(nb) nb.focus();
+}
+function pickMC(idx){
+  const Q = state.quiz; if(Q.answered) return;
+  const q = Q.list[Q.i];
+  const ok = q.opts[idx] === q.ans;
+  document.querySelectorAll('.opt').forEach((b,i)=>{
+    b.disabled = true;
+    if(q.opts[i]===q.ans) b.classList.add('ok');
+    else if(i===idx) b.classList.add('bad');
+  });
+  finishAnswer(ok,q);
+}
+function checkType(){
+  const Q = state.quiz; if(Q.answered) return;
+  const inp = document.getElementById('ans');
+  if(!inp.value.trim()){ inp.focus(); return; }
+  const q = Q.list[Q.i];
+  const ok = q.ans.map(norm).includes(norm(inp.value));
+  inp.disabled = true; inp.classList.add(ok?'ok':'bad');
+  document.getElementById('chk').disabled = true;
+  finishAnswer(ok,q);
+}
+function next(){
+  const Q = state.quiz;
+  Q.i++; Q.answered=false;
+  if(Q.i >= Q.list.length){
+    Q.done = true;
+    if(Q.full){
+      const pct = Math.round(Q.score/Q.list.length*100);
+      if(best[state.topic]==null || pct>best[state.topic]){ best[state.topic]=pct; saveBest(); }
+    }
+  }
+  render(); window.scrollTo(0,0);
+}
+render();
+</script>
+</body>
+</html>
