@@ -16,7 +16,7 @@ button,select{background:var(--sf);border:1px solid var(--bd);border-radius:10px
 .tabs button{flex:1}.on{background:var(--ac)!important;color:#fff!important;border-color:var(--ac)!important}
 .card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;cursor:pointer;margin-bottom:12px}
 .big{font-size:30px;font-weight:600}.mu{color:var(--mu);font-size:14px}
-.en{direction:ltr}.dots{display:flex;gap:4px;justify-content:center;margin-top:10px}
+.en{direction:ltr}.df{font-size:21px;font-weight:500}.dots{display:flex;gap:4px;justify-content:center;margin-top:10px}
 .dots i{width:12px;height:12px;border-radius:50%;background:var(--bd)}.dots i.f{background:var(--ok)}
 .act{display:flex;gap:8px}.act button{flex:1;padding:12px;color:#fff;border:0}
 .k{background:var(--ok)}.d{background:var(--no)}
@@ -32,75 +32,80 @@ table{width:100%;border-collapse:collapse}td{padding:7px 4px;border-bottom:1px s
 <div class="tabs"><button id="t0">כרטיסיות</button><button id="t1">כתיבה</button><button id="t3">אמריקאי</button><button id="t2">רשימה</button></div>
 <div class="row">
 <select id="dir"><option value="0">אנגלית ← עברית</option><option value="1">עברית ← אנגלית</option><option value="2" selected>מעורב</option></select>
+<select id="mn"><option value="h">תרגום לעברית</option><option value="x">הסבר באנגלית</option></select>
 <select id="flt"><option value="a">כל המילים</option><option value="1">Part 1</option><option value="2">Part 2</option><option value="w">עוד לא שולט (רמה 0–2)</option></select>
 </div>
 <div id="v"><p class="mu">אם אתה רואה רק את הרשימה הזו, הדפדפן חסם את האפליקציה. נסה לפתוח בכרום או בספארי רגילים.</p><table><tr><td class="h" colspan="2">Part 1</td></tr><tr><td class="en">accompany</td><td>ללוות</td></tr><tr><td class="en">across</td><td>מעבר ל־ / לרוחב</td></tr><tr><td class="en">activity</td><td>פעילות</td></tr><tr><td class="en">area</td><td>אזור</td></tr><tr><td class="en">be located in</td><td>להימצא ב־</td></tr><tr><td class="en">be made of</td><td>להיות עשוי מ־</td></tr><tr><td class="en">break (n)</td><td>הפסקה</td></tr><tr><td class="en">bridge</td><td>גשר</td></tr><tr><td class="en">carry</td><td>לשאת</td></tr><tr><td class="en">castle</td><td>טירה</td></tr><tr><td class="en">certain</td><td>בטוח / מסוים</td></tr><tr><td class="en">danger</td><td>סכנה</td></tr><tr><td class="en">dangerous</td><td>מסוכן</td></tr><tr><td class="en">distance</td><td>מרחק</td></tr><tr><td class="en">fear (n)</td><td>פחד</td></tr><tr><td class="en">free</td><td>חופשי</td></tr><tr><td class="en">get to know</td><td>להכיר מקרוב</td></tr><tr><td class="en">gym</td><td>חדר כושר</td></tr><tr><td class="en">herself</td><td>עצמה</td></tr><tr><td class="en">himself</td><td>עצמו</td></tr><tr><td class="en">hobby</td><td>תחביב</td></tr><tr><td class="en">however</td><td>עם זאת</td></tr><tr><td class="en">hurt (v)</td><td>לפגוע / לכאוב</td></tr><tr><td class="en">imagine</td><td>לדמיין</td></tr><tr><td class="en">improve</td><td>לשפר</td></tr><tr><td class="en">in fact</td><td>למעשה</td></tr><tr><td class="en">in time</td><td>בזמן</td></tr><tr><td class="en">itself</td><td>עצמו (חפץ/חיה)</td></tr><tr><td class="en">kilometer</td><td>קילומטר</td></tr><tr><td class="en">make sure (that)</td><td>לוודא ש־</td></tr><tr><td class="en">manage (to)</td><td>להצליח ל־</td></tr><tr><td class="en">move</td><td>לזוז / לעבור דירה</td></tr><tr><td class="en">myself</td><td>עצמי</td></tr><tr><td class="en">on foot</td><td>ברגל</td></tr><tr><td class="en">ordinary</td><td>רגיל</td></tr><tr><td class="en">ourselves</td><td>עצמנו</td></tr><tr><td class="en">path</td><td>שביל</td></tr><tr><td class="en">piece</td><td>חתיכה</td></tr><tr><td class="en">protect</td><td>להגן</td></tr><tr><td class="en">reach</td><td>להגיע</td></tr><tr><td class="en">really</td><td>באמת</td></tr><tr><td class="en">regular</td><td>קבוע / רגיל</td></tr><tr><td class="en">responsibility</td><td>אחריות</td></tr><tr><td class="en">simple</td><td>פשוט</td></tr><tr><td class="en">soccer</td><td>כדורגל</td></tr><tr><td class="en">stay (v)</td><td>להישאר</td></tr><tr><td class="en">suddenly</td><td>פתאום</td></tr><tr><td class="en">theater</td><td>תיאטרון</td></tr><tr><td class="en">themselves</td><td>עצמם</td></tr><tr><td class="en">yourself</td><td>עצמך</td></tr><tr><td class="en">yourselves</td><td>עצמכם</td></tr><tr><td class="h" colspan="2">Part 2</td></tr><tr><td class="en">around</td><td>מסביב / בערך</td></tr><tr><td class="en">article</td><td>כתבה / מאמר</td></tr><tr><td class="en">be able to</td><td>להיות מסוגל ל־</td></tr><tr><td class="en">be willing to</td><td>להיות מוכן ל־</td></tr><tr><td class="en">be worth it</td><td>להיות שווה את זה</td></tr><tr><td class="en">blood</td><td>דם</td></tr><tr><td class="en">book</td><td>ספר / להזמין</td></tr><tr><td class="en">chef</td><td>שף</td></tr><tr><td class="en">clear</td><td>ברור</td></tr><tr><td class="en">closing time</td><td>שעת סגירה</td></tr><tr><td class="en">common</td><td>נפוץ</td></tr><tr><td class="en">cream</td><td>שמנת / קרם</td></tr><tr><td class="en">definitely</td><td>בהחלט</td></tr><tr><td class="en">dessert</td><td>קינוח</td></tr><tr><td class="en">diploma</td><td>תעודה</td></tr><tr><td class="en">disease</td><td>מחלה</td></tr><tr><td class="en">do (one’s) best</td><td>לעשות כמיטב יכולתו</td></tr><tr><td class="en">emergency</td><td>חירום</td></tr><tr><td class="en">energy</td><td>אנרגיה</td></tr><tr><td class="en">fan</td><td>מעריץ / מאוורר</td></tr><tr><td class="en">fine</td><td>בסדר / קנס</td></tr><tr><td class="en">free</td><td>חינם</td></tr><tr><td class="en">fresh</td><td>טרי</td></tr><tr><td class="en">hard</td><td>קשה / קשיח</td></tr><tr><td class="en">health</td><td>בריאות</td></tr><tr><td class="en">in case</td><td>למקרה ש־</td></tr><tr><td class="en">ingredients</td><td>מרכיבים</td></tr><tr><td class="en">involve</td><td>לערב / לכלול</td></tr><tr><td class="en">joy</td><td>שמחה</td></tr><tr><td class="en">line</td><td>קו / תור</td></tr><tr><td class="en">local</td><td>מקומי</td></tr><tr><td class="en">miss</td><td>לפספס / להתגעגע</td></tr><tr><td class="en">necessary</td><td>הכרחי</td></tr><tr><td class="en">obvious</td><td>ברור מאליו</td></tr><tr><td class="en">one day</td><td>יום אחד</td></tr><tr><td class="en">open (v)</td><td>לפתוח</td></tr><tr><td class="en">opportunity</td><td>הזדמנות</td></tr><tr><td class="en">organize</td><td>לארגן</td></tr><tr><td class="en">over</td><td>מעל / סיום</td></tr><tr><td class="en">patient (n)</td><td>מטופל / חולה</td></tr><tr><td class="en">peace</td><td>שלום / שקט</td></tr><tr><td class="en">pleased</td><td>שמח / מרוצה</td></tr><tr><td class="en">sauce</td><td>רוטב</td></tr><tr><td class="en">smell (v)</td><td>להריח</td></tr><tr><td class="en">space</td><td>מרחב / חלל</td></tr><tr><td class="en">suggest</td><td>להציע</td></tr><tr><td class="en">taste (v)</td><td>לטעום</td></tr><tr><td class="en">terrible</td><td>נורא</td></tr><tr><td class="en">toothache</td><td>כאב שיניים</td></tr><tr><td class="en">typical</td><td>אופייני</td></tr></table></div><div class="mu" id="st"></div>
 <script>
-const R=`secret (n)|סוד|1
-silent|שקט|1
-slice (n, v)|פרוסה; לפרוס|1
-so far|עד כה|1
-sound like|להישמע כמו|1
-spot (n)|מקום; נקודה|1
-surely|בוודאי|1
-surprise (n)|הפתעה|1
-surprising|מפתיע|1
-the sights|אתרי תיירות|1
-topic|נושא|1
-tour|סיור|1
-tourist|תייר|1
-trust (n, v)|אמון; לבטוח|1
-until|עד|1
-used to|נהג ל־|1
-vote (n, v)|הצבעה; להצביע|1
-wedding|חתונה|1
-alive|חי|2
-although|למרות ש־|2
-audience|קהל|2
-be based on|להתבסס על|2
-be wrong|לטעות|2
-can afford|יכול להרשות לעצמו|2
-carry|לשאת|2
-century|מאה|2
-character|דמות; אופי|2
-concert|הופעה; קונצרט|2
-crime|פשע|2
-criminal (n)|פושע|2
-department store|חנות כלבו|2
-detective|בלש|2
-directions|הוראות דרך|2
-Earth|כדור הארץ|2
-edge|קצה|2
-elevator|מעלית|2
-expensive|יקר|2
-fall asleep|להירדם|2
-false|שקרי|2
-fight (v)|להילחם|2
-fuel|דלק|2
-hide|להסתיר; להתחבא|2
-identify|לזהות|2
-immediate|מיידי|2
-impossible|בלתי אפשרי|2
-instruments|כלי נגינה; מכשירים|2
-introduce|להציג|2
-it seems|נראה ש־|2
-land (v)|לנחות|2
-lawyer|עורך דין|2
-lie (v)|לשקר; לשכב|2
-map|מפה|2
-natural|טבעי|2
-officer|קצין; שוטר|2
-palace|ארמון|2
-prison|כלא|2
-prove|להוכיח|2
-race (n)|מרוץ; גזע|2
-review (n)|ביקורת|2
-safely|בבטחה|2
-star (v)|לככב|2
-succeed|להצליח|2
-title|כותרת; תואר|2
-traffic|תנועה; עומס תנועה|2`;
-const W=R.split("\n").map((l,i)=>{const[e,h,p]=l.split("|");return{id:i,e,h,p}});
+const R=`secret (n)|סוד|1|something that you don't tell other people
+silent|שקט|1|without any sound or talking
+slice (n, v)|פרוסה; לפרוס|1|a thin flat piece of food; to cut into thin pieces
+so far|עד כה|1|up to now
+sound like|להישמע כמו|1|to seem similar to something when you hear it
+spot (n)|מקום; נקודה|1|a particular place; a small round mark
+surely|בוודאי|1|certainly, without a doubt
+surprise (n)|הפתעה|1|something that happens when you don't expect it
+surprising|מפתיע|1|not expected, causing you to wonder
+the sights|אתרי תיירות|1|famous or interesting places that visitors go to see
+topic|נושא|1|a subject that people talk or write about
+tour|סיור|1|a trip to see the interesting parts of a place
+tourist|תייר|1|a person who visits a place for fun
+trust (n, v)|אמון; לבטוח|1|belief that someone is honest; to believe in someone
+until|עד|1|up to a certain time
+used to|נהג ל־|1|did something regularly in the past
+vote (n, v)|הצבעה; להצביע|1|a choice in an election; to make that choice
+wedding|חתונה|1|a ceremony where two people get married
+alive|חי|2|living, not dead
+although|למרות ש־|2|even though
+audience|קהל|2|the people who watch or listen to a show
+be based on|להתבסס על|2|to use something as the starting idea or source
+be wrong|לטעות|2|to make a mistake, to not be right
+can afford|יכול להרשות לעצמו|2|to have enough money for something
+carry|לשאת|2|to hold something and take it from place to place
+century|מאה|2|a period of 100 years
+character|דמות; אופי|2|a person in a story; what someone is like
+concert|הופעה; קונצרט|2|a live show where musicians play
+crime|פשע|2|an illegal act
+criminal (n)|פושע|2|a person who breaks the law
+department store|חנות כלבו|2|a large shop that sells many kinds of things
+detective|בלש|2|a person whose job is to find out who broke the law
+directions|הוראות דרך|2|instructions on how to get to a place
+Earth|כדור הארץ|2|the planet we live on
+edge|קצה|2|the outer side or border of something
+elevator|מעלית|2|a machine that takes people up and down a building
+expensive|יקר|2|costing a lot of money
+fall asleep|להירדם|2|to start sleeping
+false|שקרי|2|not true
+fight (v)|להילחם|2|to use force or weapons against someone
+fuel|דלק|2|material like gas or oil that gives power to engines
+hide|להסתיר; להתחבא|2|to put where no one can see; to go where no one can find you
+identify|לזהות|2|to recognize and say who or what something is
+immediate|מיידי|2|happening right now, without delay
+impossible|בלתי אפשרי|2|not able to happen or be done
+instruments|כלי נגינה; מכשירים|2|tools for playing music; tools for doing a job
+introduce|להציג|2|to tell people who someone is, so they can meet
+it seems|נראה ש־|2|it looks like, it appears that
+land (v)|לנחות|2|to come down to the ground from the air
+lawyer|עורך דין|2|a person whose job is to help people with the law
+lie (v)|לשקר; לשכב|2|to say something untrue; to be in a flat position
+map|מפה|2|a drawing that shows where places and roads are
+natural|טבעי|2|coming from nature, not made by people
+officer|קצין; שוטר|2|a person in the police or a leader in the army
+palace|ארמון|2|a large building where a king or queen lives
+prison|כלא|2|a place where people are kept as punishment
+prove|להוכיח|2|to show that something is true
+race (n)|מרוץ; גזע|2|a competition of speed; a group of people with shared origins
+review (n)|ביקורת|2|an opinion written about a movie, book or show
+safely|בבטחה|2|without danger or harm
+star (v)|לככב|2|to have a main part in a movie or show
+succeed|להצליח|2|to manage to do what you wanted
+title|כותרת; תואר|2|the name of a book or movie; a word showing someone's position
+traffic|תנועה; עומס תנועה|2|cars and vehicles moving on the roads`;
+const W=R.split("\n").map((l,i)=>{const[e,h,p,x]=l.split("|");return{id:i,e,h,p,x}});
+const isX=()=>$("mn").value=="x";
+const M=w=>isX()?w.x:w.h;
+const mb=w=>isX()?`<div class="df en">${w.x}</div>`:`<div class="big">${w.h}</div>`;
+function labels(){const t=isX()?"הסבר":"עברית",o=$("dir").options;o[0].text="אנגלית ← "+t;o[1].text=t+" ← אנגלית"}
 const LB=["חדש","התחלה","מכיר קצת","בינוני","טוב","שולט"];
 let L={},mode=0,cur=null,flip=false,rev=false,done=false;
 try{L=JSON.parse(localStorage.getItem("lv")||"{}")}catch(e){}
@@ -120,17 +125,17 @@ function render(){
 [0,1,2,3].forEach(i=>$("t"+i).className=i==mode?"on":"");
 const v=$("v"),w=cur;
 const tot=W.filter(x=>lv(x)>=4).length;$("st").textContent=`שולטות היטב (רמה 4–5): ${tot} מתוך ${W.length}`;
-if(mode==2){const P=pool();v.innerHTML="<table>"+[1,2].map(p=>{const a=P.filter(w=>w.p==p);return a.length?`<tr><td class="h" colspan="3">Part ${p} · ${a.length} מילים</td></tr>`+a.map(w=>`<tr><td class="en"><button class="sp" onclick="speak('${w.e.replace(/'/g,"")}')">🔊</button> ${w.e}</td><td>${w.h}</td><td>${"●".repeat(lv(w))}${"○".repeat(5-lv(w))}</td></tr>`).join(""):""}).join("")+"</table>";return}
+if(mode==2){const P=pool();v.innerHTML="<table>"+[1,2].map(p=>{const a=P.filter(w=>w.p==p);return a.length?`<tr><td class="h" colspan="3">Part ${p} · ${a.length} מילים</td></tr>`+a.map(w=>`<tr><td class="en"><button class="sp" onclick="speak('${w.e.replace(/'/g,"")}')">🔊</button> ${w.e}</td><td class="${isX()?"en":""}">${M(w)}</td><td>${"●".repeat(lv(w))}${"○".repeat(5-lv(w))}</td></tr>`).join(""):""}).join("")+"</table>";return}
 if(!w){v.innerHTML='<div class="card">אין מילים בסינון הזה 🎉</div>';return}
 if(mode==0){
-const front=rev?`<div class="big">${w.h}</div>`:`<div class="big en">${w.e}</div>`;
-const back=rev?`<div class="big en">${w.e}</div>`:`<div class="big">${w.h}</div>`;
+const front=rev?mb(w):`<div class="big en">${w.e}</div>`;
+const back=rev?`<div class="big en">${w.e}</div>`:mb(w);
 v.innerHTML=`<div class="card" id="c">${flip?back:front}${flip?`<div class="mu" style="margin-top:8px">${rev?"":"Part "+w.p}</div>`:'<div class="mu" style="margin-top:8px">לחץ להיפוך</div>'}${dots(w)}</div>
 <div class="row"><button onclick="speak(cur.e)">🔊 הגייה אמריקאית</button></div>
 <div class="act"><button class="d" onclick="rate(-1)">לא ידעתי</button><button class="k" onclick="rate(1)">ידעתי</button></div>`;
 $("c").onclick=()=>{flip=!flip;if(flip&&!rev)speak(w.e);render()};
 }else if(mode==3){quiz(w)}else{
-v.innerHTML=`<div class="card" style="cursor:default"><div class="mu">איך אומרים באנגלית?</div><div class="big">${w.h}</div>${dots(w)}</div>
+v.innerHTML=`<div class="card" style="cursor:default"><div class="mu">${isX()?"איזו מילה מתאימה להסבר?":"איך אומרים באנגלית?"}</div>${mb(w)}${dots(w)}</div>
 <div class="row"><button onclick="speak(cur.e)">🔊 שמע</button><button onclick="hint()">💡 רמז</button></div>
 <input type="text" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type the English word">
 <div class="msg" id="m"></div><div class="act"><button class="k" id="go" style="background:var(--ac)" onclick="check()">בדיקה</button></div>`;
@@ -148,13 +153,15 @@ L[cur.id]=Math.max(0,Math.min(5,lv(cur)+(good?1:-1)));save();done=true;
 $("m").innerHTML=good?'<span style="color:var(--ok)">✔ נכון!</span>':`<span style="color:var(--no)">✘ התשובה: <span class="en">${cur.e}</span></span>`;
 $("go").textContent="הבאה ←";speak(cur.e)}
 function quiz(w){
-const key=rev?"e":"h";
+const key=rev?"e":$("mn").value;
 if(!Q){const o=[w];const s=W.filter(x=>x.id!=w.id&&x[key]!=w[key]).sort(()=>Math.random()-.5);for(const x of s){if(o.length>=4)break;if(!o.some(y=>y[key]==x[key]))o.push(x)}Q={o:o.sort(()=>Math.random()-.5),sel:null}}
-const q=rev?w.h:w.e;
-$("v").innerHTML=`<div class="card" style="cursor:default"><div class="mu">${rev?"בחר את התרגום באנגלית":"בחר את התרגום בעברית"}</div><div class="big ${rev?"":"en"}">${q}</div>${dots(w)}</div>`+(rev?"":`<div class="row"><button onclick="speak(cur.e)">🔊 שמע</button></div>`)+Q.o.map((x,i)=>{let st="";if(Q.sel!==null){if(x.id==w.id)st="background:var(--ok);color:#fff";else if(i==Q.sel)st="background:var(--no);color:#fff"}return `<button class="opt ${rev?"en":""}" style="${st}" onclick="ans(${i})">${x[key]}</button>`}).join("")+(Q.sel!==null?`<div class="act"><button style="background:var(--ac)" onclick="next()">הבאה ←</button></div>`:"")}
+
+$("v").innerHTML=`<div class="card" style="cursor:default"><div class="mu">${rev?(isX()?"בחר את המילה שמתאימה להסבר":"בחר את התרגום באנגלית"):(isX()?"בחר את ההסבר המתאים":"בחר את התרגום בעברית")}</div>${rev?mb(w):`<div class="big en">${w.e}</div>`}${dots(w)}</div>`+(rev?"":`<div class="row"><button onclick="speak(cur.e)">🔊 שמע</button></div>`)+Q.o.map((x,i)=>{let st="";if(Q.sel!==null){if(x.id==w.id)st="background:var(--ok);color:#fff";else if(i==Q.sel)st="background:var(--no);color:#fff"}return `<button class="opt ${rev||isX()?"en":""}" style="${st}" onclick="ans(${i})">${x[key]}</button>`}).join("")+(Q.sel!==null?`<div class="act"><button style="background:var(--ac)" onclick="next()">הבאה ←</button></div>`:"")}
 function ans(i){if(Q.sel!==null)return;Q.sel=i;const g=Q.o[i].id==cur.id;L[cur.id]=Math.max(0,Math.min(5,lv(cur)+(g?1:-1)));save();speak(cur.e);render()}
 $("t3").onclick=()=>{mode=3;next()};
 $("t0").onclick=()=>{mode=0;next()};$("t1").onclick=()=>{mode=1;next()};$("t2").onclick=()=>{mode=2;render()};
+try{if(localStorage.getItem("mn")=="x")$("mn").value="x"}catch(e){}
+labels();$("mn").onchange=()=>{try{localStorage.setItem("mn",$("mn").value)}catch(e){}labels();next()};
 $("dir").onchange=next;$("flt").onchange=next;
 next();
 </script></main></body></html>
